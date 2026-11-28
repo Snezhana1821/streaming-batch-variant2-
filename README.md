@@ -69,7 +69,7 @@ docker compose down -v
 
 - `architecture.drawio` — редактируемая схема;
 - `architecture.png` — схема для просмотра;
-- `отчет.md` — отчёт (заполнить ФИО и любимый десерт);
+- `отчет.md` — отчёт 
 - `docker-compose.yml` — сервисы;
 - `app/consumer.py`, `app/producer.py` — обработчик и генератор;
 - `sql/daily_report.sql` — пакетная аналитика.
