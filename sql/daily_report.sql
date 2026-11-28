@@ -1,5 +1,3 @@
--- Суточный отчёт по времени возникновения события (event-time).
--- Для отчёта за конкретную дату замените CURRENT_DATE на нужную дату.
 SELECT
     (event_time AT TIME ZONE 'UTC')::date AS event_day_utc,
     device_id,
@@ -8,6 +6,6 @@ SELECT
     MIN(value) AS min_value,
     MAX(value) AS max_value
 FROM raw_events
-WHERE (event_time AT TIME ZONE 'UTC')::date = CURRENT_DATE
+WHERE (event_time AT TIME ZONE 'UTC')::date = DATE '2026-11-28'
 GROUP BY 1, 2
 ORDER BY 1, 2;
