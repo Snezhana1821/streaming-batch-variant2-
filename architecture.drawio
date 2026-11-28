@@ -1,0 +1,58 @@
+<mxfile host="app.diagrams.net" agent="ChatGPT">
+  <diagram id="kappa-streaming-v2" name="Kappa Streaming vs Batch">
+    <mxGraphModel dx="940" dy="1367" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1050" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="src" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#4f83c2;fontSize=17;" value="&lt;div&gt;1. Источник данных&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;IoT-датчики&lt;/div&gt;&lt;div&gt;Python producer&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;event_id, device_id&lt;/div&gt;&lt;div&gt;event_time, value&lt;/div&gt;" vertex="1">
+          <mxGeometry height="190" width="260" x="20" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="broker" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#4f83c2;fontSize=17;" value="&lt;div&gt;2. Брокер сообщений&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;Redpanda (Kafka API)&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;Топик: iot-events&lt;/div&gt;&lt;div&gt;Хранение и передача событий&lt;/div&gt;" vertex="1">
+          <mxGeometry height="190" width="260" x="410" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="consumer" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffedd5;strokeColor=#d28b22;fontSize=17;" value="&lt;div&gt;3. Обработка событий&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;Python Consumer&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;Проверка event_id&lt;/div&gt;&lt;div&gt;Сохранение event_time&lt;/div&gt;&lt;div&gt;Добавление received_at&lt;/div&gt;" vertex="1">
+          <mxGeometry height="220" width="305" x="830" y="245" as="geometry" />
+        </mxCell>
+        <mxCell id="store" parent="1" style="shape=cylinder;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;fillColor=#dcfce7;strokeColor=#4c9a68;fontSize=17;" value="&lt;div&gt;4. PostgreSQL&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;Таблица raw_events&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;PRIMARY KEY (event_id)&lt;/div&gt;&lt;div&gt;Хранение событий и времени&lt;/div&gt;" vertex="1">
+          <mxGeometry height="220" width="305" x="1300" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="live" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3e8ff;strokeColor=#9673b6;fontSize=17;" value="&lt;div&gt;5a. Оперативный запрос&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;Последние события&lt;/div&gt;&lt;div&gt;Проверка received_at&lt;/div&gt;&lt;div&gt;Оценка delivery lag&lt;/div&gt;" vertex="1">
+          <mxGeometry height="140" width="255" x="1790" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="batch" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3e8ff;strokeColor=#9673b6;fontSize=17;" value="&lt;div&gt;5b. Пакетный запрос&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;SQL: daily_report.sql&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;GROUP BY UTC day&lt;/div&gt;&lt;div&gt;Группировка по event_time&lt;/div&gt;" vertex="1">
+          <mxGeometry height="150" width="255" x="1790" y="375" as="geometry" />
+        </mxCell>
+        <mxCell id="report" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3e8ff;strokeColor=#9673b6;fontSize=17;" value="&lt;div&gt;6. Результат&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;Количество событий (count)&lt;/div&gt;&lt;div&gt;Среднее значение (avg)&lt;/div&gt;&lt;div&gt;Минимум (min)&lt;/div&gt;&lt;div&gt;Максимум (max)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="150" width="255" x="1790" y="690" as="geometry" />
+        </mxCell>
+        <mxCell id="late" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#d5a62e;fontSize=15;align=center;spacingLeft=16;" value="&lt;div&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;Поздние события&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;&lt;br&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;Сохраняем event_time и received_at.&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;Отчёт пересчитывается по event_time.&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;Watermark и side output не реализованы.&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="230" width="815" x="575" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f7f9fc;strokeColor=#cbd5e1;fontSize=14;align=left;spacingLeft=10;" value="Легенда: синий — источник / брокер; оранжевый — обработка; зелёный — хранение; фиолетовый — аналитика; жёлтый — пояснение event-time.&amp;#xa;Демо: at-least-once + идемпотентный sink. Exactly-once и watermark не заявляются как реализованные." vertex="1">
+          <mxGeometry height="70" width="1300" x="55" y="915" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="src" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;" target="broker" value="&lt;font style=&quot;font-size: 13px;&quot;&gt;JSON event&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="broker" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;" target="consumer" value="&lt;font style=&quot;font-size: 13px;&quot;&gt;Kafka message&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="consumer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;" target="store" value="&lt;font style=&quot;font-size: 13px;&quot;&gt;INSERT + commit&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="store" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;" target="live" value="&lt;font style=&quot;font-size: 13px;&quot;&gt;оперативное чтение&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="store" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;" target="batch" value="&lt;font style=&quot;font-size: 13px;&quot;&gt;история событий&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="batch" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;" target="report" value="агрегаты">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="consumer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;dashed=1;strokeColor=#b58a22;" target="late" value="&lt;font style=&quot;font-size: 13px;&quot;&gt;event_time может опаздывать&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
